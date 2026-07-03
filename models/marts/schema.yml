@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Canonical order-level fact built from the seeded raw order feed, replacing the row-by-row import procedure with a set-based dbt model.
+    columns:
+      - name: order_no
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+
+  - name: fct_order_lines
+    description: Order line fact with resolved pricing and promotional discounts.
+    columns:
+      - name: order_no
+        data_tests:
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
+
+  - name: fct_order_rejections
+    description: Rejected raw order lines that fail the same core business validations as the legacy import procedure.
+    columns:
+      - name: reject_reason
+        data_tests:
+          - not_null
+
+  - name: fct_daily_sales
+    description: Daily sales summary by warehouse and category, replacing the legacy reporting rebuild procedure.
+    columns:
+      - name: summary_date
+        data_tests:
+          - not_null
+      - name: warehouse_id
+        data_tests:
+          - not_null
+      - name: category_id
+        data_tests:
+          - not_null
+
+  - name: dim_customer_ltv
+    description: Customer lifetime value mart with USD-normalized spend and segmentation.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_inventory_snapshot
+    description: Current inventory position and below-reorder flag by warehouse and product.
+    columns:
+      - name: warehouse_id
+        data_tests:
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
+
+  - name: fct_reorder_recommendations
+    description: Reorder candidates derived from stock levels and configured reorder defaults.
+    columns:
+      - name: warehouse_id
+        data_tests:
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
