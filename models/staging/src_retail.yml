@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: retail_base
+    schema: "{{ target.schema }}"
+    tables:
+      - name: customer
+      - name: customer_address
+      - name: loyalty_account
+      - name: product
+      - name: product_category
+      - name: supplier
+      - name: price_list
+      - name: price_list_item
+      - name: promotion
+      - name: stock_level
+      - name: warehouse
+      - name: config_param
+      - name: ref_country
+      - name: ref_currency
+      - name: ref_fxrate
+
+  - name: retail_feeds
+    schema: "{{ target.schema }}_seed_feeds"
+    tables:
+      - name: raw_customer
+      - name: raw_product
+      - name: raw_order
+      - name: raw_fxrate
