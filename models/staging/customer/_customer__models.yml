@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_customer
+    description: "Standardized customer staging model with normalized duplicate-matching keys derived from the raw customer source."
+    columns:
+      - name: customer_id
+        description: "Natural key of the customer record in the source system."
+        data_tests:
+          - unique
+          - not_null
+      - name: status
+        description: "Lifecycle status of the customer record."
+      - name: email_key
+        description: "Lowercased and trimmed email used for duplicate detection."
+      - name: last_name_phone_key
+        description: "Lowercased last-name-plus-phone composite key used for duplicate detection."
+
+  - name: int_customer_dupe_candidates
+    description: "Candidate duplicate customer pairs where the lowest customer_id survives within each duplicate group."
+    columns:
+      - name: source_customer_id
+        description: "Customer record that should be merged into the survivor."
+        data_tests:
+          - not_null
+      - name: target_customer_id
+        description: "Surviving customer record for the duplicate group."
+        data_tests:
+          - not_null
+      - name: match_type
+        description: "Rule that identified the duplicate pair."
+
+  - name: mart_customer_dedupe_recommendations
+    description: "Business-facing duplicate customer recommendations derived from legacy procedural merge rules."
+    columns:
+      - name: source_customer_id
+        description: "Customer proposed for merge into the survivor record."
+        data_tests:
+          - not_null
+      - name: target_customer_id
+        description: "Surviving customer record that should remain active."
+        data_tests:
+          - not_null
+      - name: match_type
+        description: "Rule that identified the duplicate pair."
+      - name: source_email
+        description: "Email on the source customer record."
+      - name: target_email
+        description: "Email on the target customer record."
